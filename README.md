@@ -1,32 +1,44 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">
-    <img src="docs/images/wordmark-light.svg" width="480" alt="ObfuscatorWorkbench">
+    <img src="docs/images/wordmark-light.svg" width="560" alt="ObfuscatorWorkbench">
   </picture>
 </h1>
 
-<p align="center"><strong>在 Mac 上混淆 iOS 源码、对比 IPA，并将选定的版本上传到 App Store Connect。</strong></p>
+<h3 align="center">Obfuscate iOS code, compare IPAs, and upload to App Store Connect.</h3>
 
 <p align="center">
-  <a href="#快速开始"><strong>快速开始</strong></a> · <a href="#界面导览"><strong>导览</strong></a> · <a href="#样例报告"><strong>样例</strong></a> · <a href="#上传与环境"><strong>环境</strong></a> · <a href="#常见问题"><strong>常见问题</strong></a>
-  <br>
-  <sub><strong>简体中文</strong> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.en.md">English</a></sub>
+  <img src="docs/images/hero.png" width="100%" alt="Preview. Obfuscate. Ship. A glass cube between two macOS code windows.">
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.zh-Hans.png">
-    <img src="docs/images/review-light.zh-Hans.png" width="960" alt="预览改动页面，上方列出原名和预计新名，下方并排显示两份 Swift 代码。">
-  </picture>
-  <br>
-  <sub>左侧是原始代码，右侧是混淆预览。图中使用虚构工程 OrchardVault，预览不会修改源文件。</sub>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Download ZIP</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases"><strong>Releases</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
 </p>
 
-## 快速开始
+<p align="center">Choose which Swift and Objective-C names to change. Preview each edit, keep the original project intact, and see exactly what changed between builds.</p>
 
-**构建环境**　Apple 芯片 Mac · macOS 14 或更高版本 · Swift 6 · Xcode
+<p align="center">
+  <a href="#get-started"><strong>Start</strong></a> · <a href="#tour"><strong>Tour</strong></a> · <a href="#23-obfuscation-switches"><strong>23 options</strong></a> · <a href="#sample-report"><strong>Demo</strong></a> · <a href="#faq"><strong>FAQ</strong></a>
+  <br>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
-首次打开 Xcode 时，按提示完成组件安装。然后在终端运行以下命令。
+<p align="center">
+  <img src="docs/images/platform.svg" width="455" alt="macOS 14+ · Apple silicon · Swift 6 · MIT License">
+</p>
+
+## Get started
+
+**Apple silicon · macOS 14 or later.** Get [v1.0.0-preview.1](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/tag/v1.0.0-preview.1) from **Releases**. Under **Assets**, download the ZIP ending in `macOS-arm64-adhoc.zip`. Unzip it and open `ObfuscatorWorkbench.app`.
+
+This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks it, you can build from source with Xcode.
+
+<details>
+<summary>Verify the ZIP or build from source</summary>
+
+Save the ZIP and its [SHA-256 file](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256) in the same folder. Open Terminal in that folder and run `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`. Look for `OK` before opening the app.
+
+To build locally, open Xcode with Swift 6 once to finish installing its components. Then run the following in Terminal.
 
 ```bash
 git clone https://github.com/SuperLuckyFruit/ObfuscatorWorkbench.git
@@ -35,125 +47,184 @@ bash Scripts/build_app.sh
 open build/ObfuscatorWorkbench.app
 ```
 
-仓库目前提供源码。脚本生成的 arm64 应用使用本机临时签名，尚未使用 Developer ID 签名，也未经过 Apple 公证。
+</details>
 
-### 先预览一次改名
+1. **Open a project.** In **Project** → **Choose project or IPA**, select a folder, `.xcodeproj` or `.xcworkspace`. The [ProbeSource sample](Tests/Fixtures/ProbeSource) is included in the source checkout.
+2. **Review a rename.** Click **Review changes** → **Split Diff**. Compare the original on the left with the proposed edit on the right. Uncheck a name to keep it.
+3. **Save a copy.** Click **Continue to project**, check the destination and choose **Create obfuscated copy**. The default profile leaves the original untouched.
 
-1. 在「处理项目」点「选择工程或 IPA」，打开仓库自带的 [ProbeSource 演示工程](Tests/Fixtures/ProbeSource)。也可以拖入自己的工程目录、`.xcodeproj` 或 `.xcworkspace`。
-2. 点「预览改动」，选中一个 Swift 类或 Objective-C 方法。在下方切换到「双栏对比」，逐行核对改动。
-3. 要保留某个名称，取消勾选对应行。点「返回项目继续」，确认副本的输出位置，再点「生成混淆副本」。默认只修改副本。
+**Already have two IPAs?** Open **Check & compare** → **Compare versions**, choose the old and new packages and click **Compare**. Open **Changes** to see the differences.
 
-**只有 IPA？** 在「检查与对比」中选择「单项检查」，拖入文件即可。想比较两次打包的结果，就选「对比两个版本」，分别放入原版和新版。
+## Tour
 
-## 界面导览
-
-| 生成工程副本 | 处理已有 IPA |
+| Project copy | Existing IPA |
 | --- | --- |
-| ![处理项目页的原工程、输出位置和处理方案](docs/images/project.zh-Hans.png) | ![IPA 处理设置中的资源选项与签名方式](docs/images/ipa.zh-Hans.png) |
-| 在「方案设置」里选择要处理的代码和资源。需要安装包时，打开「同时导出 IPA」。 | 调整内嵌脚本、图片或音视频，选择签名方式，另存为新 IPA。 |
+| ![Source project and destination folder](docs/images/project.en.png) | ![IPA resources and signing choices](docs/images/ipa.en.png) |
+| Choose a profile and an output folder. Turn on **Also export IPA** to package the copy. | Adjust scripts, images or media, choose how to sign and save a new IPA. |
 
-| 检查与对比 | 上传 IPA |
+| Check & compare | Upload IPA |
 | --- | --- |
-| ![两个 IPA 的完整性检查结果和隐私提示](docs/images/compare.zh-Hans.png) | ![上传前查看包标识符、版本号和本机检查结果](docs/images/upload.zh-Hans.png) |
-| 检查图片资源、界面连接、工程配置和签名，查看版本差异，导出 HTML、JSON 或 CSV。 | 先在本机核对 Bundle ID、版本和构建号，再选择 API Key 直传或 Apple ID 上传。 |
+| ![Integrity checks and privacy findings for two builds](docs/images/compare.en.png) | ![Local package information and upload options](docs/images/upload.en.png) |
+| Check resources and signing, compare builds or export HTML, JSON and CSV reports. | Check the bundle ID, version and build number before sending the IPA to Apple. |
 
-在「工具箱」里，还可以单独查找可能未使用的图片资源、预览前缀替换，或批量处理图片。
+The screenshots use sample data. In **Toolbox** you can also find potentially unused images, preview prefix replacements and process images in batches.
 
-## 样例报告
+## 23 obfuscation switches
 
-[样例脚本](Tests/Fixtures/build-ipa.sh)在第二次打包前改了一个类名和一个方法名，同步更新了 JavaScript、JSON 中的引用，还换了一张图片。对比两份 IPA 后，报告列出了 6 个文件的结果。
+Open a **source project** and follow this path. Expand **Advanced settings**, then scroll past the naming controls.
 
-- **4 个有变化**　主程序 `OrchardProbe`、`pebble.png`、`probe.js`、`references.json`
-- **2 个保持不变**　`Info.plist`、`PkgInfo`
+**Project** → **Profile settings** → **Processing** → **Advanced settings** → **Processing options**
 
-在仓库根目录运行以下命令，用 iOS SDK 构建两份未签名的 IPA，在临时目录中生成离线 HTML 报告。无需准备自己的 IPA、证书或 Apple 账号。
+**Only three switches?** With a compiled IPA, this panel offers embedded scripts, audio and video, and images. Open the original Xcode project to see all 23.
+
+![All 23 source profile switches in dark mode, grouped into 7 for names, 8 for code and 8 for assets and project files.](docs/images/options.en.png)
+
+The counters show how many switches are on. This example enables **6 of 7** for names, **3 of 8** for code and **5 of 8** for resources. Click **Apply changes** to save your choices.
+
+<details>
+<summary>Read all 23 labels in the same order as the app</summary>
+
+**Symbols & AST Renaming · 7**
+
+1. Rename Classes, Structs & Protocols
+2. Rename Methods & Functions
+3. Rename Properties & Fields
+4. Rename Local Variables
+5. Protect JSON Keys (Auto-Generate Codable CodingKeys)
+6. Update references inside excluded folders
+7. Obfuscate Localizable.strings keys
+
+**Structure & Runtime Hardening · 8**
+
+8. Encrypt Plaintext Strings (Auto-decrypt at Runtime)
+9. Split Large Functions into Sub-Functions
+10. Shuffle method definition order
+11. Scramble Execution Flow (Harder to Reverse)
+12. Insert Realistic Helper Code (Kept in Release Builds)
+13. Subtle UI color value perturbation
+14. Remove Source Comments
+15. Strip debug information
+
+**Assets, Project & Cross-Platform · 8**
+
+16. Rename Source Files & Image Sets
+17. Refresh Internal Xcode & XIB IDs
+18. Adjust images
+19. Adjust audio and video
+20. Process embedded scripts
+21. Minify HTML / CSS / JS
+22. Prefer bundled javascript-obfuscator
+23. AES-256-GCM encrypt offline H5/JSON assets
+
+</details>
+
+## Sample report
+
+**Two renames and one new image. Why did four files change?**
+
+In the [sample project](Tests/Fixtures/ProbeSource), a script and a settings file refer to the code by name. After renaming a class and a method, the [build script](Tests/Fixtures/build-ipa.sh) updates those references and swaps the image. **Four files changed, two stayed identical, and none were added or removed.**
+
+| Inside the IPA | What the report tells you |
+| --- | --- |
+| App | The rebuilt app now uses both new names. |
+| Script and settings | Both files refer to the new names. |
+| Image | Same filename, different picture. |
+| Package info | Both files are identical across builds. |
+
+**What to check next** — Run the app on a device. Check that the new image appears and that the script still calls the right method. A file comparison alone cannot verify either behavior.
+
+<details>
+<summary>See all six filenames and reproduce the comparison without an Apple account</summary>
+
+From the repository root, use Xcode and the iOS SDK to create two unsigned samples. The report opens in your browser and stays in a temporary folder.
 
 ```bash
 demo="$(mktemp -d)"
 bash Tests/Fixtures/build-ipa.sh "$demo"
-swift run obf-workbench --db "$demo/workbench.sqlite3" --lang zh-Hans diff-audit \
+swift run obf-workbench --db "$demo/workbench.sqlite3" --lang en diff-audit \
   --baseline "$demo/OrchardProbe.ipa" \
   --target "$demo/OrchardVariant.ipa" \
   --html "$demo/report.html"
 open "$demo/report.html"
 ```
 
-展开报告末尾的「逐文件 SHA-256 差异矩阵」，可以核对每个文件在两个版本中的哈希值。
+- **Changed** — `OrchardProbe`, `probe.js`, `references.json` and `pebble.png`.
+- **Unchanged** — `Info.plist` and `PkgInfo`.
+
+Expand **File-by-File SHA-256 Diff Matrix** at the end of the report. Matching hashes mean the file contents stayed the same.
+
+</details>
 
 <details>
-<summary>只想扫描源码，导出一份 JSON 清单？</summary>
-
-下面的命令只读取演示工程。数据库和包含代码符号、资源及风险提示的 `scan.json` 都保存在临时目录中。
+<summary>Scan the source sample and export a JSON inventory</summary>
 
 ```bash
 demo="$(mktemp -d)"
-swift run obf-workbench --db "$demo/workbench.sqlite3" --lang zh-Hans scan \
+swift run obf-workbench --db "$demo/workbench.sqlite3" --lang en scan \
   Tests/Fixtures/ProbeSource --output "$demo/scan.json"
-swift run obf-workbench --lang zh-Hans --help
+swift run obf-workbench --lang en --help
 ```
 
+The temporary directory contains the database and `scan.json` with symbols, resources and potential issues.
+
 </details>
 
-## 上传与环境
+## Setup
 
-**用团队 API Key 直传已签名的 IPA，无需安装 Xcode。** 从源码构建工作台、打包 iOS 工程和通过 Apple ID 上传时需要 Xcode。
-
-| 要做什么 | 需要准备什么 |
+| Task | What you need |
 | --- | --- |
-| 读取 IPA、查看基本包信息 | 使用 macOS 自带的解包工具，无需登录 Apple 账号 |
-| API Key 直传 | App Store Connect 团队密钥的 Key ID、Issuer ID 和 `.p8` 私钥 |
-| Apple ID 上传或调用 Apple 验证 | 含 `altool` 的完整 Xcode。使用 Apple ID 时还需要 App 专用密码 |
-| 从工程构建并导出 IPA | Xcode、iOS SDK 和匹配的签名材料 |
+| Inspect an IPA or compare two builds | A Mac with the workbench. Basic checks work offline. |
+| Upload a signed IPA using **API Key · Direct** | An App Store Connect team key, its key ID, issuer ID and `.p8` file. No Xcode required. |
+| Upload with an Apple ID or validate with Apple | Full Xcode with `altool`. Apple ID authentication also requires an app-specific password. |
+| Build and export an IPA | Xcode, the iOS SDK and matching signing assets. |
 
-选择「API Key 直传」后，可以先点「检查账号与 App」。这一步只联网查询权限，不会提交 IPA。
+Use **Check account and app** to check API access online before submitting a build.
 
-<details>
-<summary>找不到 altool，或 Mac 上装了多个 Xcode？</summary>
-
-打开「环境管理」。已安装完整 Xcode 时，点「修复环境」或「选择 Xcode…」，再点「重新检测」。选定的 Xcode 只对工作台生效。只有 Command Line Tools 时，请从安装入口获取完整 Xcode，首次启动并完成组件安装。
-
-</details>
-
-## 常见问题
+## FAQ
 
 <details>
-<summary>为什么打开 IPA 后，方案设置里只有少量选项？</summary>
+<summary>How do I keep particular names?</summary>
 
-IPA 里的代码已经编译。要调整类名、方法名、文件名或目录名等依赖源码的选项，请切换到对应的工程，再打开「方案设置」→「高级设置」。需要排除某些名称时，打开同一面板里的「保留原名的规则」。
+Uncheck the name in **Review changes** or add a rule under **Profile settings** → **Name exceptions**. Save the name map for each release.
 
 </details>
 
 <details>
-<summary>混淆后的崩溃日志怎么读？</summary>
+<summary>How do I read an obfuscated crash log?</summary>
 
-为每个发布版本保存名称对照表和对应的 dSYM。在「检查与对比」→「还原崩溃日志」中选择 `.crash` 或 `.ips`，按需提供该版本的 JSON 对照表或 dSYM。
-
-</details>
-
-<details>
-<summary>哪些数据留在本机？什么时候会联网？</summary>
-
-- 源码扫描、基础验包和版本对比可离线完成。项目记录与映射默认保存在 `~/Library/Application Support/ObfuscatorWorkbench/`。
-- 应用自带 JavaScript 处理组件，无需安装 Node.js。主动修复组件时，工作台从 jsDelivr 下载指定版本并校验 SHA-256。
-- 查询账号权限、调用 Apple 验证和上传会联网。分享报告或日志前请删除内部名称、个人路径和签名信息。请勿在 Issue 或 PR 中附上真实 IPA、密钥或证书。
+Choose **Check & compare** → **Restore crash log**. Open the `.crash` or `.ips` file and provide the JSON name map or dSYM that matches that build.
 
 </details>
 
 <details>
-<summary>怎么切换语言？</summary>
+<summary>What if altool is missing or I have several Xcode installations?</summary>
 
-打开「外观与语言」，可选择简体中文、繁體中文、English、日本語、한국어 或 Deutsch。命令行在子命令前加 `--lang`，例如 `--lang zh-Hant`。
+Open **Environment manager**. Install full Xcode if necessary, then choose **Repair setup** or **Choose Xcode…** and **Check again**. The choice applies only to the workbench.
 
 </details>
 
-## 参与项目
+<details>
+<summary>What stays on my Mac?</summary>
 
-遇到问题或有改进想法？[提交缺陷报告或功能建议](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/issues/new/choose)。涉及安全和隐私的问题，请按[安全报告说明](SECURITY.md)私下联系。
+Source scans, basic IPA checks and comparisons work offline. Project records and name maps default to `~/Library/Application Support/ObfuscatorWorkbench/`. The JavaScript component is bundled. A manual repair downloads a pinned copy from jsDelivr and verifies its SHA-256. Account checks, validation with Apple and uploads use the network.
 
-运行 `bash Scripts/ci.sh` 可在本机执行与 [GitHub Actions](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/actions/workflows/ci.yml) 相同的构建和测试。测试使用临时生成的 IPA 和模拟上传服务。
+</details>
 
-[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [变更记录](CHANGELOG.md) · [发布流程](docs/RELEASING.md) · [版本发布](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases)
+<details>
+<summary>How do I change the language?</summary>
 
-仅处理自己拥有或获准处理的项目。使用命令行原地修改前请备份。静态检查无法保证 App Store 审核结果，发布前请在目标设备上实测。
+Open **Look and language**. For the CLI, place `--lang` before the subcommand, for example `--lang ja`.
 
-自有代码采用 [MIT 许可证](LICENSE)。内置组件保留各自许可，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
+</details>
+
+## Contributing
+
+[Report a bug or request a feature](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/issues/new/choose) · [Contribution guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [Release process](docs/RELEASING.md)
+
+Run `bash Scripts/ci.sh` to reproduce the [macOS build and tests](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/actions/workflows/ci.yml) with temporary IPAs and a mock upload service.
+
+Only work on projects you own or have permission to modify. Back up sources before using in-place CLI operations. Test on a device before distribution. Static checks cannot guarantee App Store approval.
+
+Report security concerns [privately](SECURITY.md). Remove local paths and signing details from reports. Keep real IPAs, keys, certificates and unredacted logs out of issues and pull requests.
+
+Original code is available under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.

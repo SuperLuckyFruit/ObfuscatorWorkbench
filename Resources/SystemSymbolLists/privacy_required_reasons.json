@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "description": "Apple App Store Required Reason APIs (PrivacyInfo.xcprivacy) mapping.",
+  "categories": [
+    {
+      "category": "NSPrivacyAccessedAPICategoryFileTimestamp",
+      "displayName": "File Timestamp APIs",
+      "symbols": [
+        "creationDate",
+        "modificationDate",
+        "NSFileCreationDate",
+        "NSFileModificationDate",
+        "contentModificationDateKey",
+        "creationDateKey",
+        "getattrlist",
+        "getattrlistbulk",
+        "fgetattrlist",
+        "stat",
+        "fstat",
+        "fstatat",
+        "lstat",
+        "getattrlistat"
+      ],
+      "validReasons": ["DDA9.1", "C617.1", "3B52.1", "0A2A.1"]
+    },
+    {
+      "category": "NSPrivacyAccessedAPICategorySystemBootTime",
+      "displayName": "System Boot Time APIs",
+      "symbols": [
+        "systemUptime",
+        "mach_absolute_time",
+        "mach_continuous_time",
+        "clock_gettime_nsec_np"
+      ],
+      "validReasons": ["35F9.1", "8FFB.1", "3D61.1"]
+    },
+    {
+      "category": "NSPrivacyAccessedAPICategoryDiskSpace",
+      "displayName": "Disk Space APIs",
+      "symbols": [
+        "volumeAvailableCapacityKey",
+        "volumeAvailableCapacityForImportantUsageKey",
+        "volumeAvailableCapacityForOpportunisticUsageKey",
+        "volumeTotalCapacityKey",
+        "systemFreeSize",
+        "systemSize",
+        "NSFileSystemFreeSize",
+        "NSFileSystemSize",
+        "statfs",
+        "statvfs",
+        "fstatfs",
+        "fstatvfs",
+        "getattrlist",
+        "fgetattrlist",
+        "getattrlistat"
+      ],
+      "validReasons": ["85F4.1", "E174.1", "7D9E.1", "B728.1"]
+    },
+    {
+      "category": "NSPrivacyAccessedAPICategoryActiveKeyboards",
+      "displayName": "Active Keyboards APIs",
+      "symbols": [
+        "activeInputModes"
+      ],
+      "validReasons": ["3EC4.1", "54BD.1"]
+    },
+    {
+      "category": "NSPrivacyAccessedAPICategoryUserDefaults",
+      "displayName": "User Defaults APIs",
+      "symbols": [
+        "UserDefaults",
+        "NSUserDefaults",
+        "standardUserDefaults"
+      ],
+      "validReasons": ["CA92.1", "1C8F.1", "C56D.1", "AC6B.1"]
+    }
+  ]
+}

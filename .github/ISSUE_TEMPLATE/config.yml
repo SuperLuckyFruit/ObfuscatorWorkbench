@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题与隐私报告
+    url: https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/blob/main/SECURITY.md
+    about: 请按安全报告说明私下联系维护者。不要在公开 Issue 中提交漏洞细节或凭据。

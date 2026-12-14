@@ -1,0 +1,26 @@
+name: 功能建议
+description: 描述具体使用场景和你希望得到的结果
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: 请使用虚构数据说明需求，避免上传工程、真实 IPA、密钥、证书或个人信息。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前操作遇到了什么困难？
+      description: 请说明输入类型、所在页面和现有流程。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎样完成这件事？
+      description: 如果可以，请给出一个便于验证的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 目前的替代办法和限制

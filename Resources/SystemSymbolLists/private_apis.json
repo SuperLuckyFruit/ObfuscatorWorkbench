@@ -1,0 +1,155 @@
+{
+  "version": "1.0",
+  "description": "Private iOS/macOS API symbols, classes, selectors, and frameworks flagged during compliance auditing.",
+  "symbols": [
+    {
+      "name": "ptrace",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Direct ptrace anti-debugging call triggers App Store rejection / ITMS-90338 / private API violation."
+    },
+    {
+      "name": "LSApplicationWorkspace",
+      "kind": "objc_class",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private MobileCoreServices class used to enumerate installed applications."
+    },
+    {
+      "name": "defaultWorkspace",
+      "kind": "objc_selector",
+      "severity": "warning",
+      "appStoreRejected": true,
+      "reason": "Selector associated with LSApplicationWorkspace private API."
+    },
+    {
+      "name": "allInstalledApplications",
+      "kind": "objc_selector",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private selector on LSApplicationWorkspace."
+    },
+    {
+      "name": "UIKeyboardImpl",
+      "kind": "objc_class",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private UIKit keyboard implementation class."
+    },
+    {
+      "name": "statusBarWindow",
+      "kind": "objc_selector",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private UIApplication KVC/selector access to status bar window."
+    },
+    {
+      "name": "_UIStatusBar",
+      "kind": "objc_class",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private UIKit status bar internal class."
+    },
+    {
+      "name": "UIStatusBarManager",
+      "kind": "objc_class",
+      "severity": "info",
+      "appStoreRejected": false,
+      "reason": "Public since iOS 13, but private subviews/selectors on it remain restricted."
+    },
+    {
+      "name": "MobileInstallationLookup",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private MobileInstallation framework function."
+    },
+    {
+      "name": "SBApplication",
+      "kind": "objc_class",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private SpringBoardServices class."
+    },
+    {
+      "name": "GSGetPurpleApplicationPort",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private GraphicsServices symbol."
+    },
+    {
+      "name": "_AXSApplicationAccessibilityEnabled",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private Accessibility symbol."
+    },
+    {
+      "name": "CTServerConnectionCreate",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private CoreTelephony server connection API."
+    },
+    {
+      "name": "MGCopyAnswer",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private libMobileGestalt hardware identifier query API."
+    },
+    {
+      "name": "IOMobileFramebuffer",
+      "kind": "c_function",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private IOKit framebuffer API."
+    },
+    {
+      "name": "_terminateWithStatus:",
+      "kind": "objc_selector",
+      "severity": "critical",
+      "appStoreRejected": true,
+      "reason": "Private UIApplication termination selector."
+    },
+    {
+      "name": "sharedInstance",
+      "kind": "objc_selector",
+      "severity": "info",
+      "appStoreRejected": false,
+      "reason": "Common singleton selector; review if paired with private UIKit/SpringBoard classes."
+    },
+    {
+      "name": "dlsym",
+      "kind": "c_function",
+      "severity": "warning",
+      "appStoreRejected": false,
+      "reason": "Dynamic symbol resolution; review target symbol strings for private APIs like ptrace."
+    },
+    {
+      "name": "dlopen",
+      "kind": "c_function",
+      "severity": "warning",
+      "appStoreRejected": false,
+      "reason": "Dynamic library loading; ensure no /System/Library/PrivateFrameworks paths are opened."
+    },
+    {
+      "name": "sysctl",
+      "kind": "c_function",
+      "severity": "info",
+      "appStoreRejected": false,
+      "reason": "Allowed in App Store if not paired with forbidden private sysctls; commonly used in enterprise anti-debug checks."
+    }
+  ],
+  "privateFrameworkPathPatterns": [
+    "/System/Library/PrivateFrameworks/",
+    "PrivateFrameworks/",
+    "MobileInstallation.framework",
+    "SpringBoardServices.framework",
+    "GraphicsServices.framework",
+    "AppSupport.framework",
+    "libMobileGestalt.dylib"
+  ]
+}

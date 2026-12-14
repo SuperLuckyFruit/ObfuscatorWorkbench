@@ -1,0 +1,6 @@
+{
+  "objcClass": "OrchardCatalog",
+  "selector": "countOrchardPebbles:",
+  "swiftClass": "OrchardLedger",
+  "negative": "CONTROL_Original"
+}

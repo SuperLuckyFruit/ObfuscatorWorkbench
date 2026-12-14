@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="{{HTML_LANG}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{REPORT_TITLE}} — {{REPORT_ID}}</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #182028;
+      --surface-alt: #1f2933;
+      --border: #2d3b48;
+      --text: #e6edf3;
+      --muted: #93a1b0;
+      --accent: #3b82f6;
+      --pass: #10b981;
+      --warn: #f59e0b;
+      --fail: #ef4444;
+      --na: #64748b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
+    h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+    .meta { font-size: 13px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .badge-passed { background: rgba(16, 185, 129, 0.16); color: var(--pass); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-failed { background: rgba(239, 68, 68, 0.16); color: var(--fail); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-warning { background: rgba(245, 158, 11, 0.16); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-na { background: rgba(100, 116, 139, 0.16); color: var(--na); border: 1px solid rgba(100, 116, 139, 0.35); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .chart-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .chart-svg { flex: 1 1 420px; min-height: 200px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { font-weight: 600; color: var(--muted); background: var(--surface-alt); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface-alt);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>{{REPORT_TITLE}}</h1>
+        <div class="meta">{{META_REPORT_ID}}: {{REPORT_ID}} &bull; {{META_GENERATED}}: {{CREATED_AT}}</div>
+        <div class="meta">{{META_BASELINE}}: <code>{{BASELINE_PATH}}</code></div>
+        <div class="meta">{{META_TARGET}}: <code>{{TARGET_PATH}}</code></div>
+      </div>
+      <div>
+        {{INTEGRITY_BADGE}}
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <div class="kpi-label">{{KPI_OVERALL}}</div>
+        <div class="kpi-value">{{DIFF_SCORE}}</div>
+        <div class="kpi-sub">{{KPI_OVERALL_SUB}}</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">{{KPI_FILE_TREE}}</div>
+        <div class="kpi-value">{{FILE_DIFF_PCT}}</div>
+        <div class="kpi-sub">{{CHANGED_FILES_SUMMARY}}</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">{{KPI_SYMBOL}}</div>
+        <div class="kpi-value">{{SYMBOL_DIFF_PCT}}</div>
+        <div class="kpi-sub">{{CHANGED_SYMBOLS_SUMMARY}}</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">{{KPI_CFG}}</div>
+        <div class="kpi-value">{{CFG_DIFF_PCT}}</div>
+        <div class="kpi-sub">{{KPI_CFG_SUB}}</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">{{KPI_IMAGE}}</div>
+        <div class="kpi-value">{{IMAGE_DIFF_PCT}}</div>
+        <div class="kpi-sub">{{KPI_IMAGE_SUB}}</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>{{SECTION_BREAKDOWN}}</h2>
+      <div class="chart-wrap">
+        <div class="chart-svg">
+          {{DIFF_CHART_SVG}}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>{{SECTION_GATES}} ({{SECTION_SIGNATURE}}: {{SIGNATURE_STATUS}})</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>{{COL_GATE}}</th>
+            <th>{{COL_STATUS}}</th>
+            <th>{{COL_SUMMARY}}</th>
+            <th>{{COL_DETAILS}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{GATES_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>{{SECTION_PRIVACY}} ({{PRIVACY_SUMMARY}})</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>{{COL_SEVERITY}}</th>
+            <th>{{COL_CATEGORY}}</th>
+            <th>{{COL_IDENTIFIER}}</th>
+            <th>{{COL_FILE}}</th>
+            <th>{{COL_MESSAGE}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{PRIVACY_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <details open>
+        <summary>{{SECTION_RESIDUAL}}</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>{{COL_KIND}}</th>
+              <th>{{COL_IDENTIFIER}}</th>
+              <th>{{COL_LOCATION}}</th>
+              <th>{{COL_REASON}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{RESIDUAL_RISKS_ROWS}}
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary>{{SYMBOL_DIFF_HEADING}}</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>{{COL_KIND}}</th>
+              <th>{{COL_BASELINE_SYMBOL}}</th>
+              <th>{{COL_TARGET_SYMBOL}}</th>
+              <th>{{COL_STATUS}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{SYMBOL_DIFF_ROWS}}
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary>{{FILE_DIFF_HEADING}}</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>{{COL_RELATIVE_PATH}}</th>
+              <th>{{COL_STATUS}}</th>
+              <th>{{COL_BASELINE_HASH}}</th>
+              <th>{{COL_TARGET_HASH}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{FILE_DIFF_ROWS}}
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <footer>
+      {{REPORT_FOOTER}}
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.icns binary
+# Preserve the original bytes of the bundled distribution and its license notices.
+Resources/ThirdParty/** -text -whitespace linguist-vendored
+Resources/ThirdParty/**/*.js -diff

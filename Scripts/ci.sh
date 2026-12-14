@@ -13,6 +13,12 @@ uname -m
 swift --version
 xcodebuild -version
 xcrun --sdk iphoneos --show-sdk-version
+# Record the signing variant exercised by the Xcode selection integration test.
+# Only emit the requirement, which omits the installation path.
+developer="$(xcode-select -p)"
+if [[ "$developer" == *.app/Contents/Developer ]]; then
+    /usr/bin/codesign -d -r- "${developer%/Contents/Developer}" 2>&1 | sed -n '/^designated => /p'
+fi
 if [[ -e .git ]]; then
     /usr/bin/python3 Scripts/check_distribution.py --staged
 fi

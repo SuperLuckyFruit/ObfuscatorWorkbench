@@ -230,7 +230,18 @@ enum EnvironmentProbe {
         let url = URL(fileURLWithPath: directory).deletingLastPathComponent().deletingLastPathComponent()
         var code: SecStaticCode?
         var requirement: SecRequirement?
-        let rule = #"anchor apple generic and identifier "com.apple.dt.Xcode" and (certificate leaf[field.1.2.840.113635.100.6.1.9] exists or certificate leaf[subject.OU] = "59GAB85EFG")"#
+        // Direct Apple software signatures use "anchor apple". The other two
+        // branches match Xcode's Mac App Store and Developer ID requirements.
+        // Keep the signed identifier mandatory for every distribution channel.
+        let rule = #"""
+            identifier "com.apple.dt.Xcode" and (
+                anchor apple or
+                (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9] exists) or
+                (anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists
+                    and certificate leaf[field.1.2.840.113635.100.6.1.13] exists
+                    and certificate leaf[subject.OU] = "59GAB85EFG")
+            )
+            """#
         guard SecStaticCodeCreateWithPath(url as CFURL, [], &code) == errSecSuccess, let code,
               SecRequirementCreateWithString(rule as CFString, [], &requirement) == errSecSuccess, let requirement else {
             return false

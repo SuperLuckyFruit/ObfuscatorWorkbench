@@ -295,6 +295,25 @@ final class EnvironmentTests: XCTestCase {
         XCTAssertFalse(vm.isBusy)
     }
 
+    func testAppleSignedExecutableWithUnrelatedIdentityCannotStandInForXcode() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let contents = root.appendingPathComponent("Xcode_26.6.app/Contents")
+        let developer = contents.appendingPathComponent("Developer")
+        let macOS = contents.appendingPathComponent("MacOS")
+        try FileManager.default.createDirectory(at: developer, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: macOS, withIntermediateDirectories: true)
+        let info = try PropertyListSerialization.data(fromPropertyList: [
+            "CFBundleIdentifier": "com.apple.dt.Xcode", "CFBundleShortVersionString": "26.6",
+            "CFBundleExecutable": "Xcode", "CFBundlePackageType": "APPL"
+        ], format: .xml, options: 0)
+        try info.write(to: contents.appendingPathComponent("Info.plist"))
+        try FileManager.default.copyItem(at: URL(fileURLWithPath: "/usr/bin/true"),
+                                         to: macOS.appendingPathComponent("Xcode"))
+        XCTAssertEqual(EnvironmentProbe.xcodeVersion(at: developer.path), "26.6")
+        XCTAssertFalse(EnvironmentProbe.isAppleXcode(directory: developer.path))
+    }
+
     func testInstalledToolsAndRepairOnMacWithXcode() async throws {
         let defaults = try isolatedDefaults()
         defaults.set("/Library/Developer/CommandLineTools", forKey: DeveloperToolchain.preferenceKey)

@@ -530,11 +530,12 @@ final class GapClosureAndToolboxTests: XCTestCase {
     }
 
     func testManualStringCipherExtendedLanguagesAndRoundTripDecryption() throws {
+        let sample = "OrchardProbe://v1/beacon"
         let snippets = DeveloperToolboxService.generateEncryptedStringSnippets(
-            plaintext: "FogHarbor://v1/beacon",
+            plaintext: sample,
             seed: "cipher-v2"
         )
-        XCTAssertEqual(snippets.verifiedRoundTrip, "FogHarbor://v1/beacon")
+        XCTAssertEqual(snippets.verifiedRoundTrip, sample)
         XCTAssertTrue(snippets.cCppSnippet.contains("std::string"))
         XCTAssertTrue(snippets.csharpSnippet.contains("System.Text.Encoding.UTF8"))
         XCTAssertTrue(snippets.luaSnippet.contains("table.concat"))
@@ -544,7 +545,7 @@ final class GapClosureAndToolboxTests: XCTestCase {
         let endIdx = try XCTUnwrap(snippets.swiftSnippet[marker.upperBound...].firstIndex(of: "]"))
         let arraySlice = String(snippets.swiftSnippet[marker.upperBound..<endIdx])
         let exactPlaintext = try DeveloperToolboxService.decryptByteArraySnippet(arraySlice, xorKey: snippets.xorKey)
-        XCTAssertEqual(exactPlaintext, "FogHarbor://v1/beacon")
+        XCTAssertEqual(exactPlaintext, sample)
 
         // Also verify pasting full generated snippets directly across all 7 supported languages
         for fullSnippet in [
@@ -557,7 +558,7 @@ final class GapClosureAndToolboxTests: XCTestCase {
             snippets.luaSnippet
         ] {
             let decoded = try DeveloperToolboxService.decryptByteArraySnippet(fullSnippet, xorKey: snippets.xorKey)
-            XCTAssertEqual(decoded, "FogHarbor://v1/beacon")
+            XCTAssertEqual(decoded, sample)
         }
     }
 

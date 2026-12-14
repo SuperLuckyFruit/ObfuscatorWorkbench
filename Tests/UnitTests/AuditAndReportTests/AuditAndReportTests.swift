@@ -525,11 +525,11 @@ final class AuditAndReportTests: XCTestCase {
 
         let crashText = """
         Incident Identifier: 12345678-1234-1234-1234-1234567890AB
-        Process:             FogHarbor [412]
+        Process:             OrchardProbe [412]
 
         Thread 0 Crashed:
-        0   FogHarbor                     0x0000000104001200 -[MeadowVault syncHarborLedger:] + 44
-        1   FogHarbor                     0x0000000104001310 -[CedarRouter openDock:] + 20
+        0   OrchardProbe                  0x0000000104001200 -[MeadowVault syncHarborLedger:] + 44
+        1   OrchardProbe                  0x0000000104001310 -[CedarRouter openDock:] + 20
         """
         let crashURL = tmpDir.appendingPathComponent("standalone.crash")
         try Data(crashText.utf8).write(to: crashURL)

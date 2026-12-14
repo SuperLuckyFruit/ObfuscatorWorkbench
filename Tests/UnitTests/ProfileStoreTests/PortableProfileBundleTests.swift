@@ -9,7 +9,8 @@ final class PortableProfileBundleTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: tmpDir) }
 
         let db1 = try ProfileDatabase(path: tmpDir.appendingPathComponent("db1.sqlite3").path)
-        let project = ProjectWorkspace(id: "proj-1", name: "FogHarbor", rootPath: "/tmp/fogharbor", projectKind: .iosNative)
+        let project = ProjectWorkspace(id: "proj-1", name: "OrchardProbe",
+                                       rootPath: tmpDir.appendingPathComponent("OrchardProbe").path, projectKind: .iosNative)
         try db1.upsertProject(project)
         var profile = ObfuscationProfile(
             id: "prof-export-1",
@@ -21,7 +22,7 @@ final class PortableProfileBundleTests: XCTestCase {
             runtimeMode: .polymorphicInline,
             randomSeed: "seed-999"
         )
-        profile.options.customPrefix = "FH"
+        profile.options.customPrefix = "OP"
         try db1.upsertProfile(profile)
 
         _ = try db1.insertWhitelistRule(WhitelistRule(profileId: profile.id, scope: .class, pattern: "HarborCore"))
@@ -36,7 +37,7 @@ final class PortableProfileBundleTests: XCTestCase {
         let imported = try db2.importPortableProfile(data: bundleData, intoProjectId: "proj-2")
         XCTAssertEqual(imported.projectId, "proj-2")
         XCTAssertEqual(imported.randomSeed, "seed-999")
-        XCTAssertEqual(imported.options.customPrefix, "FH")
+        XCTAssertEqual(imported.options.customPrefix, "OP")
 
         let importedRules = try db2.listWhitelistRules(profileId: imported.id)
         XCTAssertEqual(importedRules.count, 1)

@@ -115,7 +115,7 @@ final class LocalizationAndReportTests: XCTestCase {
             symbolEntries: [
                 SymbolDiffEntry(symbolName: "HarborState", category: "swift_type", status: "removed", location: "HarborCore"),
                 SymbolDiffEntry(symbolName: "ProfileSource", category: "swift_type", status: "added", location: "HarborCore"),
-                SymbolDiffEntry(symbolName: "syncLedger", category: "objc_selector", status: "unchanged", location: "FogHarbor")
+                SymbolDiffEntry(symbolName: "syncLedger", category: "objc_selector", status: "unchanged", location: "OrchardProbe")
             ],
             matchedSymbolsCount: 100,
             changedSymbolsCount: 92

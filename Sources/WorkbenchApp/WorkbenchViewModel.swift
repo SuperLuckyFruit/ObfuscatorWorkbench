@@ -915,6 +915,13 @@ final class WorkbenchViewModel {
         showNewProfileSheet = true
     }
 
+    // A writable key path avoids Swift 6.3's IRGen crash when converting
+    // the main-actor method directly to a SwiftUI Binding setter.
+    var presetSelection: ProfilePreset {
+        get { newPreset ?? (projectIsIPA ? .ipaQuick : .safeMinimal) }
+        set { selectNewPreset(newValue) }
+    }
+
     func selectNewPreset(_ preset: ProfilePreset) {
         newPreset = preset
         let profile = preset.template

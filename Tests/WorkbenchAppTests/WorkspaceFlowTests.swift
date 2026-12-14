@@ -68,7 +68,13 @@ final class WorkspaceFlowTests: XCTestCase {
                 _ = try await selectSource(in: root, on: vm)
             }
             vm.prepareNewProfile()
-            vm.selectNewPreset(preset)
+            vm.presetSelection = preset
+            XCTAssertEqual(vm.presetSelection, preset)
+            XCTAssertEqual(vm.newPreset, preset)
+            XCTAssertEqual(vm.newProfileChannel, preset.template.channel)
+            XCTAssertEqual(vm.newProfileMode, preset.template.workspaceMode)
+            XCTAssertEqual(vm.newProfileTier, preset.template.complianceTier)
+            XCTAssertEqual(vm.newProfileRuntime, preset.template.runtimeMode)
             vm.newProfileName = "My profile"
             vm.newProfileSeed = "fixed"
             vm.createProfileFromSheet()

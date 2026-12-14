@@ -389,7 +389,7 @@ struct NewProfilePanel: View {
                 if !viewModel.projectIsIPA {
                     WorkbenchSegmentedTabStrip(
                         tabs: ProfilePreset.allCases.filter { $0 != .ipaQuick },
-                        selection: Binding(get: { preset }, set: viewModel.selectNewPreset)
+                        selection: $viewModel.presetSelection
                     ) { $0.title(in: viewModel.appLanguage) }
                 }
                 Text(preset.subtitle(in: viewModel.appLanguage))

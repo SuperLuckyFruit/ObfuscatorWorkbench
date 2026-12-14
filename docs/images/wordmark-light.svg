@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 88" width="604" height="88" role="img" aria-labelledby="title">
+  <title id="title">ObfuscatorWorkbench</title>
+  <g transform="translate(42 44)" stroke="#116D80" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-31-18 0 0 31-18 31 18 0 36-31 18Z" stroke="none" fill="#116D80" fill-opacity=".07"/>
+    <path d="M0 0 31-18 31 18 0 36Z" stroke="none" fill="#116D80" fill-opacity=".10"/>
+    <path d="M-28-20-3-34Q0-36 3-34L28-20Q31-18 31-15V15Q31 18 28 20L3 34Q0 36-3 34L-28 20Q-31 18-31 15V-15Q-31-18-28-20Z M-30-17 0 0 30-17 M0 0V34" stroke-width="6"/>
+    <path d="M0-33V0L-29 17 M0 0 29 17" stroke-width="5" stroke-dasharray="4 10"/>
+  </g>
+  <text x="96" y="61" fill="#192B34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="49" font-weight="700" letter-spacing="-1.9" textLength="502" lengthAdjust="spacingAndGlyphs">Obfuscator<tspan fill="#116D80">Workbench</tspan></text>
+</svg>

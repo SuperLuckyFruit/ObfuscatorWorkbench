@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Download ZIP</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases"><strong>Releases</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Download ZIP</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
 </p>
 
 <p align="center">Choose which Swift and Objective-C names to change. Preview each edit, keep the original project intact, and see exactly what changed between builds.</p>
@@ -24,19 +24,24 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/platform.svg" width="455" alt="macOS 14+ · Apple silicon · Swift 6 · MIT License">
+  <a href="#star-history"><img src="docs/images/badge-stars.svg" alt="GitHub Stars" height="22"></a>
+  <a href="#get-started"><img src="docs/images/platform.svg" alt="macOS 14+ · Apple silicon" height="22"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="MIT License" height="22"></a>
+  <a href="#tour"><img src="docs/images/badge-compatibility.svg" alt="Swift · Objective-C · IPA" height="22"></a>
+  <a href="#23-obfuscation-switches"><img src="docs/images/badge-options.svg" alt="23 obfuscation options" height="22"></a>
+  <a href="CHANGELOG.md"><img src="docs/images/badge-version.svg" alt="1.0.0-preview.1" height="22"></a>
 </p>
 
 ## Get started
 
-**Apple silicon · macOS 14 or later.** Get [v1.0.0-preview.1](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/tag/v1.0.0-preview.1) from **Releases**. Under **Assets**, download the ZIP ending in `macOS-arm64-adhoc.zip`. Unzip it and open `ObfuscatorWorkbench.app`.
+**Apple silicon · macOS 14 or later.** Click **Download ZIP** above. Unzip the file and open `ObfuscatorWorkbench.app`.
 
 This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks it, you can build from source with Xcode.
 
 <details>
 <summary>Verify the ZIP or build from source</summary>
 
-Save the ZIP and its [SHA-256 file](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256) in the same folder. Open Terminal in that folder and run `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`. Look for `OK` before opening the app.
+Save the ZIP and its **SHA-256** file in the same folder. Open Terminal in that folder and run `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`. Look for `OK` before opening the app.
 
 To build locally, open Xcode with Swift 6 once to finish installing its components. Then run the following in Terminal.
 
@@ -228,3 +233,27 @@ Only work on projects you own or have permission to modify. Back up sources befo
 Report security concerns [privately](SECURITY.md). Remove local paths and signing details from reports. Keep real IPAs, keys, certificates and unredacted logs out of issues and pull requests.
 
 Original code is available under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.
+
+## Star History
+
+<!-- Refresh the badge and both charts with python3 Scripts/update_star_history.py. -->
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/images/star-history-mobile.svg">
+      <img src="docs/images/star-history.svg" width="100%" alt="GitHub star count over time">
+    </picture>
+  </a>
+  <br>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">Live count on GitHub</a> · <a href="docs/star-history.csv">History (CSV)</a>
+</p>
+
+## Contributors
+
+Thank you for your code, tests, translations, and bug reports. ❤️ [View commit history →](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/commits/main/)
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit"><img src="https://avatars.githubusercontent.com/u/20126272?s=128&amp;v=4" width="64" height="64" alt="SuperLuckyFruit"><br><strong>SuperLuckyFruit</strong></a>
+  <br><sub>Project maintainer</sub>
+</p>

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>下载预览版</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases"><strong>Releases</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>下载预览版</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
 </p>
 
 <p align="center">自己决定哪些 Swift 和 Objective-C 名称要改，哪些要保留。先预览，再生成工程副本，打包后还可以对比新旧 IPA。</p>
@@ -24,19 +24,24 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/platform.svg" width="455" alt="macOS 14+ · Apple silicon · Swift 6 · MIT License">
+  <a href="#star-history"><img src="docs/images/badge-stars.svg" alt="GitHub Stars" height="22"></a>
+  <a href="#快速开始"><img src="docs/images/platform.svg" alt="macOS 14+ · Apple silicon" height="22"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="MIT License" height="22"></a>
+  <a href="#界面导览"><img src="docs/images/badge-compatibility.svg" alt="Swift · Objective-C · IPA" height="22"></a>
+  <a href="#23-个混淆开关"><img src="docs/images/badge-options.svg" alt="23 个混淆开关" height="22"></a>
+  <a href="CHANGELOG.md"><img src="docs/images/badge-version.svg" alt="1.0.0-preview.1" height="22"></a>
 </p>
 
 ## 快速开始
 
-**系统要求为 Apple 芯片 Mac 和 macOS 14 或更高版本。** 打开 [预发布版 v1.0.0-preview.1](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/tag/v1.0.0-preview.1)，在 **Assets** 里下载以 `macOS-arm64-adhoc.zip` 结尾的文件。解压后打开 `ObfuscatorWorkbench.app`。
+**需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。** 点击上方的「下载预览版」，解压 ZIP 后打开 `ObfuscatorWorkbench.app`。
 
 预览版使用本机临时签名，尚未经过 Apple 公证。如果 macOS 阻止打开，可以用 Xcode 从源码构建。
 
 <details>
 <summary>怎么校验下载包，或从源码构建？</summary>
 
-把 ZIP 和 [SHA-256 校验文件](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256) 放在同一个文件夹。在这个文件夹里打开终端，运行 `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`，确认结果为 `OK` 后再打开应用。
+把 ZIP 和 **SHA-256** 校验文件放在同一个文件夹。在这个文件夹里打开终端，运行 `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`，确认结果为 `OK` 后再打开应用。
 
 从源码构建需要带 Swift 6 的 Xcode。先打开一次 Xcode，完成组件安装，再在终端运行以下命令。
 
@@ -228,3 +233,25 @@ swift run obf-workbench --lang zh-Hans --help
 安全问题请按[安全报告说明](SECURITY.md)私下联系。分享报告前请删除本机路径和签名信息。请勿在 Issue 或 PR 中附上真实 IPA、密钥、证书或未经脱敏的日志。
 
 自有代码采用 [MIT 许可证](LICENSE)。内置组件保留各自许可，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## Star History
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/images/star-history-mobile.svg">
+      <img src="docs/images/star-history.svg" width="100%" alt="GitHub Star 数量随时间的变化">
+    </picture>
+  </a>
+  <br>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">查看最新 Star 数</a> · <a href="docs/star-history.csv">历史数据（CSV）</a>
+</p>
+
+## 感谢贡献者
+
+感谢大家贡献代码、测试预览版、改进翻译和反馈问题。 ❤️ [查看提交记录 →](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/commits/main/)
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit"><img src="https://avatars.githubusercontent.com/u/20126272?s=128&amp;v=4" width="64" height="64" alt="SuperLuckyFruit"><br><strong>SuperLuckyFruit</strong></a>
+  <br><sub>项目维护者</sub>
+</p>

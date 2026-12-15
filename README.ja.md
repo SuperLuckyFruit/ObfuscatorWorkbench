@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Mac 版を入手</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases"><strong>Releases</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Mac 版を入手</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
 </p>
 
 <p align="center">Swift と Objective-C の名前をどこまで変更するか、自分で選べます。変更点を確認してからプロジェクトのコピーを作成し、新旧の IPA を比較できます。</p>
@@ -24,19 +24,24 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/platform.svg" width="455" alt="macOS 14+ · Apple silicon · Swift 6 · MIT License">
+  <a href="#star-history"><img src="docs/images/badge-stars.svg" alt="GitHub Stars" height="22"></a>
+  <a href="#使い始める"><img src="docs/images/platform.svg" alt="macOS 14+ · Apple silicon" height="22"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="MIT License" height="22"></a>
+  <a href="#画面ガイド"><img src="docs/images/badge-compatibility.svg" alt="Swift · Objective-C · IPA" height="22"></a>
+  <a href="#23の難読化オプション"><img src="docs/images/badge-options.svg" alt="23の難読化オプション" height="22"></a>
+  <a href="CHANGELOG.md"><img src="docs/images/badge-version.svg" alt="1.0.0-preview.1" height="22"></a>
 </p>
 
 ## 使い始める
 
-**Apple シリコン搭載の Mac と macOS 14 以降が必要です。** [プレビュー版 v1.0.0-preview.1](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/tag/v1.0.0-preview.1) の **Assets** から、ファイル名が `macOS-arm64-adhoc.zip` で終わる ZIP をダウンロードします。展開して `ObfuscatorWorkbench.app` を開きます。
+**Apple シリコン搭載の Mac と macOS 14 以降が必要です。** 上の「Mac 版を入手」から ZIP をダウンロードし、展開して `ObfuscatorWorkbench.app` を開きます。
 
 このプレビュー版はアドホック署名を使用しており、Apple の公証を受けていません。macOS で起動がブロックされる場合は、Xcode を使ってソースからビルドできます。
 
 <details>
 <summary>ZIP の検証とソースからのビルド</summary>
 
-ZIP と [SHA-256 チェックサム](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256) を同じフォルダに保存します。そのフォルダでターミナルを開き、`shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256` を実行します。`OK` と表示されることを確認してください。
+上の ZIP と **SHA-256** チェックサムファイルを同じフォルダに保存します。そのフォルダでターミナルを開き、`shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256` を実行します。`OK` と表示されることを確認してください。
 
 ソースからビルドする場合は、Swift 6 を含む Xcode を一度開き、コンポーネントのインストールを済ませます。次にターミナルで以下を実行します。
 
@@ -228,3 +233,25 @@ swift run obf-workbench --lang ja --help
 セキュリティ上の問題は[非公開で報告](SECURITY.md)してください。レポートからローカルパスや署名情報を削除し、実際の IPA、秘密鍵、証明書、未加工のログを Issue や PR に添付しないでください。
 
 本プロジェクトのコードは [MIT ライセンス](LICENSE)で提供します。同梱コンポーネントについては[第三者のライセンス表記](THIRD_PARTY_NOTICES.md)をご覧ください。
+
+## Star History
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/images/star-history-mobile.svg">
+      <img src="docs/images/star-history.svg" width="100%" alt="GitHub のスター数の推移">
+    </picture>
+  </a>
+  <br>
+  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/stargazers">現在のスター数</a> · <a href="docs/star-history.csv">履歴（CSV）</a>
+</p>
+
+## コントリビューター
+
+コードの改善や翻訳、動作確認、不具合の報告にご協力いただき、ありがとうございます。 ❤️ [コミット履歴 →](https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/commits/main/)
+
+<p align="center">
+  <a href="https://github.com/SuperLuckyFruit"><img src="https://avatars.githubusercontent.com/u/20126272?s=128&amp;v=4" width="64" height="64" alt="SuperLuckyFruit"><br><strong>SuperLuckyFruit</strong></a>
+  <br><sub>メンテナー</sub>
+</p>

@@ -120,23 +120,23 @@ open build/ObfuscatorWorkbench.app
 
 ## レポート例
 
-**クラス名とメソッド名を 1 つずつ変更し、画像を 1 枚差し替えたら、なぜ 4 ファイルが変わるのでしょうか。**
+「検査と比較」で同じアプリの新旧 2 つの IPA を選ぶと、ファイルの中身を 1 つずつ比較できます。`pebble.png` というファイル名を変えずに画像を差し替えても、変更を検出できます。
 
-[サンプル](Tests/Fixtures/ProbeSource)では、スクリプトと設定ファイルからも同じ名前を参照しています。[2 回目のビルド](Tests/Fixtures/build-ipa.sh)の前に、これらの参照も更新します。IPA 内の **6 ファイルのうち 4 つに変更があり、2 つは同じ**です。追加や削除はありません。
+[サンプルプロジェクト](Tests/Fixtures/ProbeSource)のレポートには **4 / 6** と表示されます。旧版に含まれる 6 つのファイルのうち、**4 つが変わり、2 つは元のまま**です。ファイルの追加や削除はありません。
 
-| IPA の中身 | 比較結果 |
+| 種類 | 新版での変更点 |
 | --- | --- |
-| 実行ファイル | 新しいクラス名とメソッド名が反映されました。 |
-| スクリプトと設定 | 2 つのファイルの参照先が新しい名前に変わりました。 |
-| 画像 | ファイル名は同じで、画像の中身が変わりました。 |
-| パッケージ情報 | 2 つとも元のファイルと同じです。 |
+| 画像 | <img src="Tests/Fixtures/ProbeSource/pebble.png" alt="旧版のグラデーション" width="20" height="20" align="middle"> 16×16 → <img src="Resources/VisualAssets/Brand/app_logo.png" alt="新版のワークベンチのアイコン" width="20" height="20" align="middle"> 512×512 ピクセル |
+| 実行ファイル | クラス名とメソッド名を 1 つずつ変更しました。 |
+| スクリプト | 参照するメソッド名を更新しました。 |
+| 設定ファイル | クラス名とメソッド名の両方を更新しました。 |
 
-**次に確かめること**　実機でアプリを開き、新しい画像が表示されるか、スクリプトから正しいメソッドを呼び出せるかを確認します。ファイルの比較だけでは、実行時の動作まではわかりません。
+画像を差し替えたのに `pebble.png` に変更がなければ、新しい IPA の同じ場所に古い画像が残っています。ビルド時にどの画像をコピーしたか確認してください。
 
 <details>
-<summary>6 つのファイル名と、Apple アカウントを使わずに比較する手順を見る</summary>
+<summary>この IPA 比較レポートを自分の Mac で作成する</summary>
 
-リポジトリのルートで以下を実行します。Xcode と iOS SDK を使って署名なしの IPA を 2 つ作成します。レポートは一時フォルダに保存され、ブラウザで開きます。
+Xcode と iOS SDK をインストールし、リポジトリのルートで次のコマンドを実行します。[ビルドスクリプト](Tests/Fixtures/build-ipa.sh)が Mac 上で署名なしの IPA を 2 つ作成します。Apple アカウントは不要です。レポートは一時フォルダに保存され、ブラウザで開きます。
 
 ```bash
 demo="$(mktemp -d)"
@@ -148,15 +148,15 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang ja diff-audit \
 open "$demo/report.html"
 ```
 
-- **変更あり**　`OrchardProbe`、`probe.js`、`references.json`、`pebble.png`
-- **変更なし**　`Info.plist`、`PkgInfo`
+レポート末尾の「ファイル別 SHA-256 差分マトリクス」を開き、「状態」欄を確認します。
 
-レポート末尾の「ファイル別 SHA-256 差分マトリクス」を開きます。同じファイルのハッシュ値が一致していれば、内容は変わっていません。
+- `modified` は内容が変わったファイルです。表の上から順に `pebble.png`、`OrchardProbe`、`probe.js`、`references.json` が該当します。
+- `unchanged` は内容が同じファイルです。今回は `Info.plist` と `PkgInfo` が該当します。
 
 </details>
 
 <details>
-<summary>ソースをスキャンして JSON の一覧を作成する</summary>
+<summary>ソースコードだけでシンボルとリソースの一覧を作成する（JSON）</summary>
 
 ```bash
 demo="$(mktemp -d)"
@@ -165,7 +165,7 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang ja scan \
 swift run obf-workbench --lang ja --help
 ```
 
-データベースと `scan.json` が一時フォルダに保存されます。JSON にはシンボル、リソース、注意点が記録されます。
+サンプルのソースコードをスキャンします。一時フォルダの `scan.json` を開くと、クラス名、メソッド名、リソースファイル、警告を確認できます。
 
 </details>
 

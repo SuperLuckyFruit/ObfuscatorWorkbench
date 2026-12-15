@@ -120,23 +120,23 @@ The counters show how many switches are on. This example enables **6 of 7** for 
 
 ## Sample report
 
-**Two renames and one new image. Why did four files change?**
+In **Check & compare**, select the old and new IPAs for the same app. The workbench compares file contents, so it detects a replacement image even when both versions are named `pebble.png`.
 
-In the [sample project](Tests/Fixtures/ProbeSource), a script and a settings file refer to the code by name. After renaming a class and a method, the [build script](Tests/Fixtures/build-ipa.sh) updates those references and swaps the image. **Four files changed, two stayed identical, and none were added or removed.**
+The [sample project](Tests/Fixtures/ProbeSource) shows **4 / 6** in the report. Of the six files in the old IPA, **four changed and two stayed the same**. No files were added or removed.
 
-| Inside the IPA | What the report tells you |
+| File | What changed in the new build |
 | --- | --- |
-| App | The rebuilt app now uses both new names. |
-| Script and settings | Both files refer to the new names. |
-| Image | Same filename, different picture. |
-| Package info | Both files are identical across builds. |
+| Image | <img src="Tests/Fixtures/ProbeSource/pebble.png" alt="Original gradient" width="20" height="20" align="middle"> 16×16 → <img src="Resources/VisualAssets/Brand/app_logo.png" alt="New workbench icon" width="20" height="20" align="middle"> 512×512 pixels |
+| App binary | A class and a method were renamed. |
+| Script | The script now references the new method name. |
+| Settings | The file now lists the new class and method names. |
 
-**What to check next** — Run the app on a device. Check that the new image appears and that the script still calls the right method. A file comparison alone cannot verify either behavior.
+If you replaced `pebble.png` but the report says it’s unchanged, the new IPA still contains the old image. Check which file your build copied.
 
 <details>
-<summary>See all six filenames and reproduce the comparison without an Apple account</summary>
+<summary>Generate this IPA comparison report on your Mac</summary>
 
-From the repository root, use Xcode and the iOS SDK to create two unsigned samples. The report opens in your browser and stays in a temporary folder.
+With Xcode and the iOS SDK installed, run these commands from the repository root. The [build script](Tests/Fixtures/build-ipa.sh) creates two unsigned IPAs locally. No Apple account is required. The report opens in your browser and stays in a temporary folder.
 
 ```bash
 demo="$(mktemp -d)"
@@ -148,15 +148,15 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang en diff-audit \
 open "$demo/report.html"
 ```
 
-- **Changed** — `OrchardProbe`, `probe.js`, `references.json` and `pebble.png`.
-- **Unchanged** — `Info.plist` and `PkgInfo`.
+At the end of the report, expand **File-by-File SHA-256 Diff Matrix** and read the **Status** column.
 
-Expand **File-by-File SHA-256 Diff Matrix** at the end of the report. Matching hashes mean the file contents stayed the same.
+- `modified` means the contents changed. In table order, these files are `pebble.png`, `OrchardProbe`, `probe.js` and `references.json`.
+- `unchanged` means the contents match. This applies to `Info.plist` and `PkgInfo`.
 
 </details>
 
 <details>
-<summary>Scan the source sample and export a JSON inventory</summary>
+<summary>Scan source code and export a JSON file without building an IPA</summary>
 
 ```bash
 demo="$(mktemp -d)"
@@ -165,7 +165,7 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang en scan \
 swift run obf-workbench --lang en --help
 ```
 
-The temporary directory contains the database and `scan.json` with symbols, resources and potential issues.
+This scans the sample source code. Open `scan.json` in the temporary folder to review class names, method names, resource files and warnings.
 
 </details>
 

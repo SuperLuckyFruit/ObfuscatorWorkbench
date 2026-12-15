@@ -120,23 +120,23 @@ open build/ObfuscatorWorkbench.app
 
 ## 보고서 예시
 
-**클래스와 메서드 이름을 하나씩 바꾸고 이미지 한 장을 교체했는데 왜 파일 네 개가 달라졌을까요?**
+**검사 및 비교**에서 같은 앱의 이전 IPA와 새 IPA를 선택하면 파일 내용을 하나씩 비교합니다. 두 버전 모두 파일 이름이 `pebble.png`여도 이미지를 교체했는지 알 수 있습니다.
 
-[예제 프로젝트](Tests/Fixtures/ProbeSource)의 스크립트와 설정 파일도 이 이름들을 참조합니다. [두 번째 빌드](Tests/Fixtures/build-ipa.sh) 전에 해당 참조도 함께 바꿨습니다. IPA 안의 **파일 6개 중 4개가 바뀌었고 2개는 그대로**입니다. 추가되거나 삭제된 파일은 없습니다.
+[예제 프로젝트](Tests/Fixtures/ProbeSource)의 보고서에는 **4 / 6**이 표시됩니다. 이전 버전의 **파일 6개 중 4개가 바뀌고 2개는 그대로**라는 뜻입니다. 새로 추가하거나 삭제한 파일은 없습니다.
 
-| 항목 | 비교 결과 |
+| 파일 | 새 버전에서 바꾼 내용 |
 | --- | --- |
-| 실행 파일 | 새 클래스 이름과 메서드 이름이 반영됐습니다. |
-| 스크립트와 설정 | 두 파일에서 새 이름을 참조합니다. |
-| 이미지 | 파일 이름은 그대로이고 이미지가 바뀌었습니다. |
-| 패키지 정보 | 파일 두 개의 내용이 모두 이전과 같습니다. |
+| 이미지 | <img src="Tests/Fixtures/ProbeSource/pebble.png" alt="기존 그라데이션 이미지" width="20" height="20" align="middle"> 16×16 → <img src="Resources/VisualAssets/Brand/app_logo.png" alt="새 워크벤치 아이콘" width="20" height="20" align="middle"> 512×512픽셀 |
+| 실행 파일 | 클래스 하나와 메서드 하나의 이름을 바꿨습니다. |
+| 스크립트 | 스크립트에 적힌 메서드 이름도 바꿨습니다. |
+| 설정 파일 | 클래스 이름과 메서드 이름을 모두 갱신했습니다. |
 
-**다음으로 확인할 사항**　실제 기기에서 앱을 실행해 새 이미지가 표시되는지, 스크립트가 올바른 메서드를 호출하는지 확인하세요. 파일 비교만으로는 실행 중 동작까지 확인할 수 없습니다.
+이미지를 교체했는데도 보고서에서 `pebble.png`가 그대로라면 새 IPA의 같은 경로에 이전 이미지가 남아 있습니다. 빌드할 때 어떤 파일을 복사했는지 확인하세요.
 
 <details>
-<summary>파일 6개의 이름 확인 및 Apple 계정 없이 보고서 만들기</summary>
+<summary>내 Mac에서 이 IPA 비교 보고서 만들기</summary>
 
-저장소 최상위 폴더에서 다음 명령을 실행합니다. Xcode와 iOS SDK로 서명되지 않은 IPA 두 개를 만듭니다. 보고서는 임시 폴더에 저장되고 브라우저에서 열립니다.
+Xcode와 iOS SDK를 설치한 뒤 저장소 최상위 폴더에서 다음 명령을 실행하세요. [빌드 스크립트](Tests/Fixtures/build-ipa.sh)가 Mac에서 서명하지 않은 IPA 두 개를 만듭니다. Apple 계정은 필요하지 않습니다. 보고서는 임시 폴더에 저장되고 브라우저에서 열립니다.
 
 ```bash
 demo="$(mktemp -d)"
@@ -148,15 +148,15 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang ko diff-audit \
 open "$demo/report.html"
 ```
 
-- **변경된 파일**　`OrchardProbe`, `probe.js`, `references.json`, `pebble.png`
-- **동일한 파일**　`Info.plist`, `PkgInfo`
+보고서 맨 아래에서 **파일별 SHA-256 차이 매트릭스**를 펼치고 **상태** 열을 확인하세요.
 
-보고서 끝에서 **파일별 SHA-256 차이 매트릭스**를 펼칩니다. 같은 파일의 해시가 일치하면 내용이 바뀌지 않았다는 뜻입니다.
+- `modified`는 내용이 바뀐 파일입니다. 표에 나온 순서대로 `pebble.png`, `OrchardProbe`, `probe.js`, `references.json`입니다.
+- `unchanged`는 내용이 같은 파일입니다. 이 예제에서는 `Info.plist`와 `PkgInfo`입니다.
 
 </details>
 
 <details>
-<summary>예제 소스를 스캔하고 JSON 목록 내보내기</summary>
+<summary>소스 코드만으로 심벌과 리소스 목록 만들기(JSON)</summary>
 
 ```bash
 demo="$(mktemp -d)"
@@ -165,7 +165,7 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang ko scan \
 swift run obf-workbench --lang ko --help
 ```
 
-임시 폴더에 데이터베이스와 `scan.json`이 생성됩니다. JSON에는 심볼, 리소스, 주의할 항목이 표시됩니다.
+예제 소스 코드를 스캔합니다. 임시 폴더에서 `scan.json`을 열면 클래스 이름, 메서드 이름, 리소스 파일과 경고를 확인할 수 있습니다.
 
 </details>
 

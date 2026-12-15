@@ -120,23 +120,23 @@ open build/ObfuscatorWorkbench.app
 
 ## 样例报告
 
-**改了一个类名、一个方法名，换了一张图，为什么有 4 个文件变了？**
+在「检查与对比」里选中同一款 App 的新旧两个安装包（IPA），工具会逐个比较文件内容。即使两张图片都叫 `pebble.png`，也能看出图片是否换过。
 
-[演示工程](Tests/Fixtures/ProbeSource)里还有一个脚本和一份配置要用到这些名字。[重新打包](Tests/Fixtures/build-ipa.sh)时，它们也一起更新了。两个安装包各有 6 个文件，**4 个有变化，2 个保持不变**，没有新增或删除文件。
+[演示工程](Tests/Fixtures/ProbeSource)的报告显示 **4 / 6**，意思是 **6 个文件中有 4 个改过，2 个没变**。这次没有新增或删除文件。
 
-| 包里有什么 | 对比结果 |
+| 文件 | 新版改了什么 |
 | --- | --- |
-| 主程序 | 重新打包后，主程序用上了新的类名和方法名。 |
-| 脚本和配置 | 脚本和配置中引用的旧名称也换成了新名称。 |
-| 图片 | 文件名没变，图片内容换了。 |
-| 安装包信息 | 两个文件的内容都和原来一样。 |
+| 图片 | <img src="Tests/Fixtures/ProbeSource/pebble.png" alt="旧图为渐变色块" width="20" height="20" align="middle"> 16×16 → <img src="Resources/VisualAssets/Brand/app_logo.png" alt="新图为工作台图标" width="20" height="20" align="middle"> 512×512 像素 |
+| 主程序 | 一个类和一个方法改了名。 |
+| 脚本 | 记录的方法名也跟着改了。 |
+| 配置 | 配置文件里的类名和方法名都更新了。 |
 
-**看完报告怎么验？** 在设备上打开应用，看看新图片能否正常显示，再试一下脚本调用的方法是否正常工作。文件对比只能告诉你哪里变了。
+如果你换了图，报告却显示 `pebble.png` 没变，说明新版 IPA 里还是原图。可以先检查打包时复制的是哪张图片。
 
 <details>
-<summary>查看 6 个文件名，自己生成报告，无需 Apple 账号</summary>
+<summary>在本机生成这份 IPA 对比报告</summary>
 
-在仓库根目录运行以下命令。Xcode 会使用 iOS SDK 打出两个未签名的样例包。报告保存在临时目录中，生成后会在浏览器里打开。
+安装好 Xcode 和 iOS SDK 后，在仓库根目录运行以下命令。[打包脚本](Tests/Fixtures/build-ipa.sh)会生成两个未签名的示例 IPA，全程无需登录 Apple 账号。报告保存在临时目录里，生成后会在浏览器中打开。
 
 ```bash
 demo="$(mktemp -d)"
@@ -148,15 +148,15 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang zh-Hans diff-audit
 open "$demo/report.html"
 ```
 
-- **有变化的 4 个文件**　`OrchardProbe`、`probe.js`、`references.json`、`pebble.png`
-- **保持不变的 2 个文件**　`Info.plist`、`PkgInfo`
+展开报告末尾的「逐文件 SHA-256 差异矩阵」，看「状态」这一列。
 
-想逐个核对文件，可以展开报告末尾的「逐文件 SHA-256 差异矩阵」。同一个文件的两串校验值相同，就表示内容没变。
+- `modified` 表示内容有变化。按上表的顺序，分别是 `pebble.png`、`OrchardProbe`、`probe.js` 和 `references.json`。
+- `unchanged` 表示内容相同，对应 `Info.plist` 和 `PkgInfo`。
 
 </details>
 
 <details>
-<summary>只扫描源码，导出一份 JSON 清单</summary>
+<summary>没有 IPA 时，直接扫描源码并导出清单（JSON）</summary>
 
 ```bash
 demo="$(mktemp -d)"
@@ -165,7 +165,7 @@ swift run obf-workbench --db "$demo/workbench.sqlite3" --lang zh-Hans scan \
 swift run obf-workbench --lang zh-Hans --help
 ```
 
-临时目录里会生成数据库和 `scan.json`，清单里列有代码符号、资源和风险提示。
+打开临时目录里的 `scan.json`，可以查看演示工程中的类名、方法名、资源文件和风险提示。
 
 </details>
 

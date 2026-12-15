@@ -11,10 +11,6 @@
   <img src="docs/images/hero.png" width="100%" alt="预览、混淆、发布。蓝绿色玻璃立方体悬浮在两扇代码窗口之间。">
 </p>
 
-<p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>下载预览版</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
-</p>
-
 <p align="center">自己决定哪些 Swift 和 Objective-C 名称要改，哪些要保留。先预览，再生成工程副本，打包后还可以对比新旧 IPA。</p>
 
 <p align="center">
@@ -34,7 +30,7 @@
 
 ## 快速开始
 
-**需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。** 点击上方的「下载预览版」，解压 ZIP 后打开 `ObfuscatorWorkbench.app`。
+**需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。** 在仓库的 Releases 中下载 macOS 预览版 ZIP，解压后打开 `ObfuscatorWorkbench.app`。
 
 预览版使用本机临时签名，尚未经过 Apple 公证。如果 macOS 阻止打开，可以用 Xcode 从源码构建。
 

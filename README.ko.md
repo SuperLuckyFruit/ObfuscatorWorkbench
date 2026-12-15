@@ -11,10 +11,6 @@
   <img src="docs/images/hero.png" width="100%" alt="두 코드 창 사이에 떠 있는 유리 큐브. 변경 사항을 검토하고 난독화한 뒤 배포합니다.">
 </p>
 
-<p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Mac용 다운로드</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
-</p>
-
 <p align="center">Swift와 Objective-C에서 바꿀 이름과 유지할 이름을 직접 고릅니다. 변경 사항을 미리 보고 사본을 만든 뒤, 빌드 전후의 IPA를 비교할 수 있습니다.</p>
 
 <p align="center">
@@ -34,14 +30,14 @@
 
 ## 시작하기
 
-**Apple Silicon Mac과 macOS 14 이상이 필요합니다.** 위의 **Mac용 다운로드**를 눌러 ZIP 파일을 받으세요. 압축을 풀고 `ObfuscatorWorkbench.app`을 엽니다.
+**Apple Silicon Mac과 macOS 14 이상이 필요합니다.** Releases에서 macOS 미리보기 버전의 ZIP 파일을 받으세요. 압축을 풀고 `ObfuscatorWorkbench.app`을 엽니다.
 
 이 미리보기 버전에는 임시 서명이 적용되어 있으며 Apple 공증을 받지 않았습니다. macOS가 실행을 차단하면 Xcode에서 소스를 직접 빌드할 수 있습니다.
 
 <details>
 <summary>ZIP 파일 검증 또는 소스에서 빌드하기</summary>
 
-위에서 받은 ZIP 파일과 **SHA-256** 체크섬 파일을 같은 폴더에 저장하세요. 해당 폴더에서 터미널을 열어 `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`을 실행하고 결과가 `OK`인지 확인합니다.
+ZIP 파일과 **SHA-256** 체크섬 파일을 같은 폴더에 저장하세요. 해당 폴더에서 터미널을 열어 `shasum -a 256 -c ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256`을 실행하고 결과가 `OK`인지 확인합니다.
 
 소스에서 빌드하려면 Swift 6이 포함된 Xcode를 한 번 실행해 구성 요소 설치를 마친 뒤 터미널에서 다음 명령을 실행하세요.
 

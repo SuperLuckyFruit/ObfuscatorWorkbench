@@ -11,10 +11,6 @@
   <img src="docs/images/hero.png" width="100%" alt="Preview. Obfuscate. Ship. A glass cube between two macOS code windows.">
 </p>
 
-<p align="center">
-  <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip"><strong>Download ZIP</strong></a> · <a href="https://github.com/SuperLuckyFruit/ObfuscatorWorkbench/releases/download/v1.0.0-preview.1/ObfuscatorWorkbench-1.0.0-build1-macOS-arm64-adhoc.zip.sha256">SHA-256</a>
-</p>
-
 <p align="center">Choose which Swift and Objective-C names to change. Preview each edit, keep the original project intact, and see exactly what changed between builds.</p>
 
 <p align="center">
@@ -34,7 +30,7 @@
 
 ## Get started
 
-**Apple silicon · macOS 14 or later.** Click **Download ZIP** above. Unzip the file and open `ObfuscatorWorkbench.app`.
+**Apple silicon · macOS 14 or later.** Download the macOS preview ZIP from **Releases**. Unzip it and open `ObfuscatorWorkbench.app`.
 
 This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks it, you can build from source with Xcode.
 
